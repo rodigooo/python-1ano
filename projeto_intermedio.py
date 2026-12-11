@@ -144,14 +144,23 @@ def combate(inimigo, jogador):
         print("1 - Atacar")
         print("2 - Defender")
         print("3 - Fugir")
-        dano_ao_inimigo = random.randint(
-            math.floor(jogador["ataque"] / 2),
-            jogador["ataque"] * 2
-        )
-        dano_ao_jogador = random.randint(
-            math.floor((inimigo["ataque"] - jogador["defesa"]) / 2),
-            (inimigo["ataque"] - jogador["defesa"]) * 2
-        )
+        
+        try:
+            dano_ao_inimigo = random.randint(
+                math.floor(jogador["ataque"] / 2),
+                jogador["ataque"] * 2
+            )
+        except ValueError:
+            dano_ao_inimigo = 0
+            
+        try:
+            dano_ao_jogador = random.randint(
+                math.floor((inimigo["ataque"] - jogador["defesa"]) / 2),
+                (inimigo["ataque"] - jogador["defesa"]) * 2
+            )
+        except ValueError:
+            dano_ao_jogador = 0
+            
         match input("Escolhe uma das opções: "):
             case "1":
                 inimigo_hp -= dano_ao_inimigo
